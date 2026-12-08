@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jetpack Compose Material 3 Cheat Sheet</title>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #FAF8FF;
+      --surface: #F1EFFA;
+      --card: #FFFFFF;
+      --border: #DFDDF0;
+      --text: #1B1B21;
+      --muted: #565666;
+      --primary: #4F46E5;
+      --on-primary: #FFFFFF;
+      --primary-container: #E0E0FF;
+      --on-primary-container: #130067;
+      --secondary-container: #E5E3F5;
+      --on-secondary-container: #1D1B2E;
+      --code-bg: #0E0F17;
+      --code-border: #26283B;
+      --code-text: #E5E7F0;
+      --shadow: 0 2px 10px rgba(27, 27, 33, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121218;
+      --surface: #1C1C26;
+      --card: #20202C;
+      --border: #333346;
+      --text: #E5E2EC;
+      --muted: #B6B4C6;
+      --primary: #C0C1FF;
+      --on-primary: #1D1878;
+      --primary-container: #3730A3;
+      --on-primary-container: #E0E0FF;
+      --secondary-container: #35344A;
+      --on-secondary-container: #E3E1F6;
+      --code-bg: #0A0B10;
+      --code-border: #282A3E;
+      --code-text: #E5E7F0;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 14px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .icon-btn:hover { opacity: 0.88; }
+
+    .controls-row {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      gap: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 100%;
+      outline: none;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+
+    .clear-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+    }
+
+    .chips-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .results-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cheat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .import-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .bookmark-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+
+    .explanation {
+      margin: 10px 0 12px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .meta-box {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+    }
+
+    .meta-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .meta-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .meta-box li {
+      margin-bottom: 4px;
+    }
+
+    .param-sig {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .code-card {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--code-border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .code-lang {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #9CA3AF;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .copy-btn:hover { opacity: 0.92; }
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied {
+      background: #10B981;
+      color: #052E16;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--code-text);
+    }
+
+    .tok-ann { color: #FBBF24; font-weight: 600; }
+    .tok-kw  { color: #F472B6; font-weight: 600; }
+    .tok-str { color: #86EFAC; }
+    .tok-cmt { color: #7C8599; }
+    .tok-typ { color: #C0C1FF; }
+    .tok-num { color: #93C5FD; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="top-row">
+        <div class="brand">
+          <h1>Jetpack Compose Material 3 Cheat Sheet</h1>
+          <p>39 ready-to-copy Kotlin snippets • Material 3 Components, Themes, Custom Fonts &amp; Type-Safe Navigation</p>
+        </div>
+        <div class="header-actions">
+          <button id="saved-toggle" class="icon-btn" onclick="toggleSavedOnly()">★ Saved (0)</button>
+          <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()">☀ Light Mode</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="search-input" type="text" placeholder="Search Button, OutlinedTextField, ModalBottomSheet, NavHost, Theme, Modifier..." oninput="onSearch(this.value)" />
+          <button id="clear-search" class="clear-btn" style="display:none" onclick="clearSearch()" title="Clear">✕</button>
+        </div>
+        <div id="category-chips" class="chips-strip"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="results-meta">
+      <span id="results-count">Showing 39 snippets</span>
+      <span>Click any <strong>Copy Code</strong> button to copy Kotlin directly to clipboard</span>
+    </div>
+    <div id="cheat-list" class="cheat-list"></div>
+  </main>
+
+  <div id="toast" class="toast">Copied Kotlin snippet to clipboard</div>
+
+  <script>
+    const CHEAT_SHEET_ITEMS = [
+      // FOUNDATIONS (THEME, FONTS, NAVIGATION)
+      {
+        id: "m3_theme_setup",
+        name: "Material 3 Theme & Dynamic Color Setup",
+        category: "Foundations",
+        importPath: "androidx.compose.material3.MaterialTheme",
+        explanation: "Configures light/dark Material 3 tonal ColorSchemes with optional Android 12+ wallpaper-derived Dynamic Color and edge-to-edge system bars.",
+        tips: [
+          "Call enableEdgeToEdge() inside MainActivity.onCreate() before setContent.",
+          "Provide curated lightColorScheme() and darkColorScheme() fallbacks for Android 8–11 or brand-locked themes."
+        ],
+        params: [
+          ["colorScheme: ColorScheme", "Tonal palette tokens accessed via MaterialTheme.colorScheme."],
+          ["typography: Typography", "Text styles accessed via MaterialTheme.typography."],
+          ["shapes: Shapes", "Corner radius tokens (extraSmall through extraLarge)."]
+        ],
+        code: `@Composable
+fun AppTheme(
+  darkTheme: Boolean = isSystemInDarkTheme(),
+  dynamicColor: Boolean = true,
+  content: @Composable () -> Unit,
+) {
+  val context = LocalContext.current
+  val colorScheme = when {
+    dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+      if (darkTheme) dynamicDarkColorScheme(context)
+      else dynamicLightColorScheme(context)
+    }
+    darkTheme -> darkColorScheme(primary = Color(0xFFC0C1FF))
+    else -> lightColorScheme(primary = Color(0xFF4F46E5))
+  }
+
+  MaterialTheme(
+    colorScheme = colorScheme,
+    typography = AppTypography,
+    content = content,
+  )
+}`
+      },
+      {
+        id: "m3_fonts_setup",
+        name: "Custom Fonts & Typography Setup",
+        category: "Foundations",
+        importPath: "androidx.compose.material3.Typography",
+        explanation: "Maps bundled TTF/OTF fonts in res/font/ (or Google Play Downloadable Fonts) to Material 3's 15 semantic Typography roles.",
+        tips: [
+          "Bundled variable TTF fonts (e.g. plus_jakarta_sans.ttf) support multiple FontWeights from a single file on API 26+.",
+          "Use a dedicated monospace FontFamily (e.g. JetBrains Mono) for code blocks and numeric tables."
+        ],
+        params: [
+          ["FontFamily(Font(R.font.name, weight))", "Loads bundled font resources offline."],
+          ["headlineMedium / titleMedium / bodyLarge", "Semantic Material 3 text style slots."]
+        ],
+        code: `val PlusJakartaFamily = FontFamily(
+  Font(R.font.plus_jakarta_sans, FontWeight.Normal),
+  Font(R.font.plus_jakarta_sans, FontWeight.Medium),
+  Font(R.font.plus_jakarta_sans, FontWeight.SemiBold),
+  Font(R.font.plus_jakarta_sans, FontWeight.Bold),
+)
+
+val AppTypography = Typography(
+  headlineMedium = TextStyle(
+    fontFamily = PlusJakartaFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 28.sp,
+    lineHeight = 36.sp,
+  ),
+  bodyLarge = TextStyle(
+    fontFamily = PlusJakartaFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 16.sp,
+    lineHeight = 24.sp,
+  ),
+)`
+      },
+      {
+        id: "m3_navigation_setup",
+        name: "Type-Safe Navigation Compose (2.8+)",
+        category: "Foundations",
+        importPath: "androidx.navigation.compose.NavHost",
+        explanation: "Replaces fragile string routes (\"detail/{id}\") with compile-time verified @Serializable objects and data classes.",
+        tips: [
+          "Apply the org.jetbrains.kotlin.plugin.serialization Gradle plugin alongside navigation-compose:2.8+.",
+          "Use currentDestination?.hasRoute(CatalogRoute::class) == true to highlight the active NavigationBarItem."
+        ],
+        params: [
+          ["startDestination: Any", "@Serializable object or class marking the root screen."],
+          ["backStackEntry.toRoute<T>()", "Extracts strongly-typed route arguments inside composable<T>."]
+        ],
+        code: `@Serializable object CatalogRoute
+@Serializable data class ComponentDetailRoute(val componentId: String)
+
+@Composable
+fun AppNavHost(navController: NavHostController = rememberNavController()) {
+  NavHost(navController = navController, startDestination = CatalogRoute) {
+    composable<CatalogRoute> {
+      CatalogScreen(
+        onOpenComponent = { id -> navController.navigate(ComponentDetailRoute(id)) }
+      )
+    }
+    composable<ComponentDetailRoute> { entry ->
+      val route = entry.toRoute<ComponentDetailRoute>()
+      ComponentDetailScreen(
+        componentId = route.componentId,
+        onBack = { navController.navigateUp() },
+      )
+    }
+  }
+}`
+      },
+
+      // 1. ACTIONS (6)
+      {
+        id: "button",
+        name: "Button (Filled, Tonal, Outlined, Elevated, Text)",
+        category: "Actions",
+        importPath: "androidx.compose.material3.Button",
+        explanation: "Material 3 defines five button emphasis tiers so the primary call-to-action stands out clearly from secondary choices.",
+        tips: [
+          "Use Filled Button once per section for the primary action; pair with FilledTonalButton or OutlinedButton.",
+          "Use ButtonDefaults.IconSize (18.dp) and ButtonDefaults.IconSpacing (8.dp) for leading icons."
+        ],
+        params: [
+          ["onClick: () -> Unit", "Invoked when the user taps the button."],
+          ["enabled: Boolean = true", "Controls interactive state and disabled tonal colors."],
+          ["colors: ButtonColors", "Defaults to ButtonDefaults.buttonColors()."]
+        ],
+        code: `@Composable
+fun ActionButtonsDemo() {
+  Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Button(onClick = { /* Primary */ }) {
+      Icon(Icons.Rounded.Check, null, Modifier.size(ButtonDefaults.IconSize))
+      Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+      Text("Confirm")
+    }
+    FilledTonalButton(onClick = { /* Secondary */ }) { Text("Save Draft") }
+    OutlinedButton(onClick = { /* Cancel */ }) { Text("Cancel") }
+  }
+}`
+      },
+      {
+        id: "icon_button",
+        name: "IconButton & FilledIconToggleButton",
+        category: "Actions",
+        importPath: "androidx.compose.material3.IconButton",
+        explanation: "Guarantees an accessible 48.dp touch target around a 24.dp icon, with standard, filled, tonal, outlined, and toggleable variants.",
+        tips: [
+          "Use FilledIconToggleButton for binary actions like Bookmark, Favorite, or Pin."
+        ],
+        params: [
+          ["checked: Boolean", "Active toggle state on IconToggleButton variants."],
+          ["onCheckedChange: (Boolean) -> Unit", "Callback invoked when toggled."]
+        ],
+        code: `@Composable
+fun FavoriteIconToggleDemo() {
+  var saved by remember { mutableStateOf(false) }
+  FilledIconToggleButton(checked = saved, onCheckedChange = { saved = it }) {
+    Icon(
+      imageVector = if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+      contentDescription = "Toggle favorite",
+    )
+  }
+}`
+      },
+      {
+        id: "fab",
+        name: "FloatingActionButton (Small, Regular, Large)",
+        category: "Actions",
+        importPath: "androidx.compose.material3.FloatingActionButton",
+        explanation: "Prominent floating surface for the primary constructive action on a screen (Create, Compose, Add).",
+        tips: [
+          "Place inside Scaffold(floatingActionButton = ...) so Snackbars rise above it automatically."
+        ],
+        params: [
+          ["onClick: () -> Unit", "Callback invoked when FAB is tapped."],
+          ["containerColor: Color", "Defaults to MaterialTheme.colorScheme.primaryContainer."]
+        ],
+        code: `@Composable
+fun CreateFabDemo(onCreate: () -> Unit) {
+  FloatingActionButton(onClick = onCreate) {
+    Icon(Icons.Rounded.Add, contentDescription = "Create item")
+  }
+}`
+      },
+      {
+        id: "extended_fab",
+        name: "ExtendedFloatingActionButton",
+        category: "Actions",
+        importPath: "androidx.compose.material3.ExtendedFloatingActionButton",
+        explanation: "Floating action button with an icon and animated text label that collapses smoothly to an icon-only FAB when expanded is false.",
+        tips: [
+          "Bind expanded = listState.firstVisibleItemIndex == 0 to collapse while scrolling down a list."
+        ],
+        params: [
+          ["expanded: Boolean", "Controls label visibility animation."],
+          ["icon / text", "Composable slots for the 24.dp icon and text label."]
+        ],
+        code: `@Composable
+fun CollapsibleExtendedFab(expanded: Boolean, onClick: () -> Unit) {
+  ExtendedFloatingActionButton(
+    onClick = onClick,
+    expanded = expanded,
+    icon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
+    text = { Text("New Note") },
+  )
+}`
+      },
+      {
+        id: "single_segmented_button",
+        name: "SingleChoiceSegmentedButtonRow",
+        category: "Actions",
+        importPath: "androidx.compose.material3.SingleChoiceSegmentedButtonRow",
+        explanation: "Connected stadium pill strip for selecting one mutually exclusive view, density, or sort mode from 2–5 options.",
+        tips: [
+          "Compute each item's shape using SegmentedButtonDefaults.itemShape(index, count)."
+        ],
+        params: [
+          ["selected: Boolean", "Marks the active segment and animates its leading check icon."],
+          ["shape: Shape", "SegmentedButtonDefaults.itemShape(index = i, count = options.size)."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CalendarModeSegmentedButton() {
+  var selectedIndex by remember { mutableIntStateOf(0) }
+  val options = listOf("Day", "Week", "Month")
+  SingleChoiceSegmentedButtonRow {
+    options.forEachIndexed { index, label ->
+      SegmentedButton(
+        selected = selectedIndex == index,
+        onClick = { selectedIndex = index },
+        shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+      ) { Text(label) }
+    }
+  }
+}`
+      },
+      {
+        id: "multi_segmented_button",
+        name: "MultiChoiceSegmentedButtonRow",
+        category: "Actions",
+        importPath: "androidx.compose.material3.MultiChoiceSegmentedButtonRow",
+        explanation: "Connected pill strip allowing multiple simultaneous active toggles.",
+        tips: [
+          "Great for multi-select category filters or text formatting toolbars."
+        ],
+        params: [
+          ["checked: Boolean", "Whether this segment is currently active."],
+          ["onCheckedChange: (Boolean) -> Unit", "Toggles selection for this segment."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MultiFilterSegmentedRow() {
+  val checked = remember { mutableStateListOf(true, false, true) }
+  val labels = listOf("Kotlin", "Compose", "M3")
+  MultiChoiceSegmentedButtonRow {
+    labels.forEachIndexed { i, label ->
+      SegmentedButton(
+        checked = checked[i],
+        onCheckedChange = { checked[i] = it },
+        shape = SegmentedButtonDefaults.itemShape(i, labels.size),
+      ) { Text(label) }
+    }
+  }
+}`
+      },
+
+      // 2. INPUTS (7)
+      {
+        id: "outlined_textfield",
+        name: "OutlinedTextField & TextField",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.OutlinedTextField",
+        explanation: "Stateless Material 3 text input supporting floating labels, leading/trailing icons, character counters, and inline error messages.",
+        tips: [
+          "Store input state with rememberSaveable (or in a ViewModel) so text survives rotation.",
+          "Always pair isError = true with supportingText explaining how to fix the input."
+        ],
+        params: [
+          ["value: String", "Current text displayed in the field."],
+          ["onValueChange: (String) -> Unit", "Callback invoked on every text edit."],
+          ["isError / supportingText", "Validation error highlight and helper message."]
+        ],
+        code: `@Composable
+fun EmailTextFieldDemo() {
+  var email by rememberSaveable { mutableStateOf("") }
+  val hasError = email.isNotEmpty() && !email.contains("@")
+
+  OutlinedTextField(
+    value = email,
+    onValueChange = { email = it },
+    label = { Text("Email Address") },
+    leadingIcon = { Icon(Icons.Rounded.Email, contentDescription = null) },
+    isError = hasError,
+    supportingText = {
+      if (hasError) Text("Enter a valid email containing '@'")
+    },
+    singleLine = true,
+    modifier = Modifier.fillMaxWidth(),
+  )
+}`
+      },
+      {
+        id: "switch",
+        name: "Switch",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.Switch",
+        explanation: "Immediate on/off boolean toggle control with an expanding Material 3 thumb and optional thumbContent icon.",
+        tips: [
+          "Use Switch for instant settings; use Checkbox when changes require clicking a Submit button."
+        ],
+        params: [
+          ["checked: Boolean", "Current boolean toggle value."],
+          ["thumbContent: (@Composable () -> Unit)?", "Optional 16.dp icon inside the switch thumb."]
+        ],
+        code: `@Composable
+fun NotificationSwitchDemo() {
+  var enabled by remember { mutableStateOf(true) }
+  Switch(
+    checked = enabled,
+    onCheckedChange = { enabled = it },
+    thumbContent = if (enabled) {
+      { Icon(Icons.Rounded.Check, null, Modifier.size(SwitchDefaults.IconSize)) }
+    } else null,
+  )
+}`
+      },
+      {
+        id: "checkbox",
+        name: "Checkbox & TriStateCheckbox",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.Checkbox",
+        explanation: "Multi-select checkmarks with parent TriStateCheckbox (On, Off, Indeterminate) support for hierarchical lists.",
+        tips: [
+          "Apply Modifier.toggleable(value, role = Role.Checkbox) to the enclosing Row so tapping the text label also toggles the box."
+        ],
+        params: [
+          ["checked: Boolean", "Checked state for standard Checkbox."],
+          ["state: ToggleableState", "On, Off, or Indeterminate state for TriStateCheckbox."]
+        ],
+        code: `@Composable
+fun TermsCheckboxRow() {
+  var accepted by rememberSaveable { mutableStateOf(false) }
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .toggleable(value = accepted, onValueChange = { accepted = it }, role = Role.Checkbox)
+      .padding(12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Checkbox(checked = accepted, onCheckedChange = null)
+    Spacer(Modifier.width(10.dp))
+    Text("Accept offline license agreement")
+  }
+}`
+      },
+      {
+        id: "radio_button",
+        name: "RadioButton",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.RadioButton",
+        explanation: "Single-choice selection control when users must pick one option from a visible list of 2–5 choices.",
+        tips: [
+          "Add Modifier.selectableGroup() on the parent Column for TalkBack screen-reader accessibility."
+        ],
+        params: [
+          ["selected: Boolean", "Whether this option is currently active."],
+          ["onClick: (() -> Unit)?", "Pass null when the enclosing Row handles Modifier.selectable."]
+        ],
+        code: `@Composable
+fun ThemeRadioGroup() {
+  val modes = listOf("System Default", "Light", "Dark")
+  var selected by remember { mutableStateOf(modes[0]) }
+  Column(Modifier.selectableGroup()) {
+    modes.forEach { mode ->
+      Row(
+        Modifier
+          .fillMaxWidth()
+          .selectable(selected = (mode == selected), onClick = { selected = mode }, role = Role.RadioButton)
+          .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        RadioButton(selected = (mode == selected), onClick = null)
+        Spacer(Modifier.width(10.dp))
+        Text(mode)
+      }
+    }
+  }
+}`
+      },
+      {
+        id: "slider",
+        name: "Slider",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.Slider",
+        explanation: "Continuous or discrete tick-snapping track for picking values across a numeric range.",
+        tips: [
+          "Set steps = N (where N > 0) to divide valueRange into N + 1 equal discrete intervals."
+        ],
+        params: [
+          ["value: Float", "Current slider value inside valueRange."],
+          ["valueRange: ClosedFloatingPointRange<Float>", "Lower and upper bounds (default 0f..1f)."],
+          ["steps: Int = 0", "Intermediate discrete snap ticks (0 = continuous)."]
+        ],
+        code: `@Composable
+fun VolumeSliderDemo() {
+  var volume by remember { mutableFloatStateOf(70f) }
+  Column {
+    Text("Volume: \${volume.toInt()}%")
+    Slider(
+      value = volume,
+      onValueChange = { volume = it },
+      valueRange = 0f..100f,
+      steps = 9,
+    )
+  }
+}`
+      },
+      {
+        id: "chips",
+        name: "FilterChip, AssistChip & InputChip",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.FilterChip",
+        explanation: "Compact interactive pills for toggleable category filters (FilterChip), contextual smart actions (AssistChip), and removable tags (InputChip).",
+        tips: [
+          "Wrap chips in a LazyRow (single scrolling line) or FlowRow (multi-line wrapping)."
+        ],
+        params: [
+          ["selected: Boolean", "Tints container when active on FilterChip and InputChip."],
+          ["leadingIcon / trailingIcon", "Slots for 18.dp Check or Close icons."]
+        ],
+        code: `@Composable
+fun FilterChipExample() {
+  var selected by remember { mutableStateOf(true) }
+  FilterChip(
+    selected = selected,
+    onClick = { selected = !selected },
+    label = { Text("Material 3") },
+    leadingIcon = if (selected) {
+      { Icon(Icons.Rounded.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }
+    } else null,
+  )
+}`
+      },
+      {
+        id: "date_time_picker",
+        name: "DatePickerDialog & DatePicker",
+        category: "Inputs",
+        importPath: "androidx.compose.material3.DatePickerDialog",
+        explanation: "Official Material 3 modal calendar dialog supporting both touch calendar grid selection and manual keyboard date input.",
+        tips: [
+          "Read pickerState.selectedDateMillis (UTC epoch milliseconds) when the Confirm button is pressed."
+        ],
+        params: [
+          ["state: DatePickerState", "Created via rememberDatePickerState()."],
+          ["onDismissRequest: () -> Unit", "Invoked on Cancel or outside tap."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DeadlineDatePickerModal(onDateSelected: (Long?) -> Unit, onDismiss: () -> Unit) {
+  val pickerState = rememberDatePickerState()
+  DatePickerDialog(
+    onDismissRequest = onDismiss,
+    confirmButton = {
+      TextButton(onClick = { onDateSelected(pickerState.selectedDateMillis); onDismiss() }) {
+        Text("Confirm")
+      }
+    },
+    dismissButton = {
+      TextButton(onClick = onDismiss) { Text("Cancel") }
+    },
+  ) {
+    DatePicker(state = pickerState)
+  }
+}`
+      },
+
+      // 3. CONTAINMENT (6)
+      {
+        id: "cards",
+        name: "Card, ElevatedCard & OutlinedCard",
+        category: "Containment",
+        importPath: "androidx.compose.material3.ElevatedCard",
+        explanation: "Groups related information and actions on a filled, tonal-elevated, or bordered Material 3 surface.",
+        tips: [
+          "Pass an onClick lambda directly to ElevatedCard(...) so the entire surface ripples and exposes clickable accessibility semantics."
+        ],
+        params: [
+          ["onClick: () -> Unit", "Optional overload making the card interactive."],
+          ["elevation: CardElevation", "CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)."]
+        ],
+        code: `@Composable
+fun ClickableElevatedCard(onClick: () -> Unit) {
+  ElevatedCard(
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth(),
+    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
+  ) {
+    Column(Modifier.padding(16.dp)) {
+      Text("Jetpack Compose", style = MaterialTheme.typography.titleMedium)
+      Spacer(Modifier.height(4.dp))
+      Text("Tonal surface elevation adapts automatically in dark mode.")
+    }
+  }
+}`
+      },
+      {
+        id: "modal_bottom_sheet",
+        name: "ModalBottomSheet",
+        category: "Containment",
+        importPath: "androidx.compose.material3.ModalBottomSheet",
+        explanation: "Anchored slide-up modal surface with background scrim, drag handle, predictive back, and swipe-to-dismiss.",
+        tips: [
+          "Control visibility with a simple boolean if (showSheet) { ModalBottomSheet(...) }."
+        ],
+        params: [
+          ["onDismissRequest: () -> Unit", "Removes the sheet from composition on swipe-down or scrim tap."],
+          ["sheetState: SheetState", "rememberModalBottomSheetState(skipPartiallyExpanded = false)."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun QuickFilterBottomSheet(showSheet: Boolean, onDismiss: () -> Unit) {
+  val sheetState = rememberModalBottomSheetState()
+  if (showSheet) {
+    ModalBottomSheet(
+      onDismissRequest = onDismiss,
+      sheetState = sheetState,
+    ) {
+      Column(Modifier.fillMaxWidth().padding(24.dp)) {
+        Text("Sort & Filter", style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(12.dp))
+        Text("Swipe down or tap outside to dismiss.")
+      }
+    }
+  }
+}`
+      },
+      {
+        id: "alert_dialog",
+        name: "AlertDialog",
+        category: "Containment",
+        importPath: "androidx.compose.material3.AlertDialog",
+        explanation: "Focused modal interruption for high-consequence confirmations such as deleting items or discarding unsaved work.",
+        tips: [
+          "Label buttons with explicit verbs ('Delete', 'Keep Editing') rather than ambiguous 'Yes'/'No'."
+        ],
+        params: [
+          ["onDismissRequest: () -> Unit", "Invoked on outside tap or system Back."],
+          ["confirmButton / dismissButton", "Action slots typically containing TextButton."]
+        ],
+        code: `@Composable
+fun DeleteSnippetDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    icon = { Icon(Icons.Rounded.DeleteOutline, contentDescription = null) },
+    title = { Text("Delete saved snippet?") },
+    text = { Text("This snippet will be removed from your local bookmarks.") },
+    confirmButton = { TextButton(onClick = onConfirm) { Text("Delete") } },
+    dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+  )
+}`
+      },
+      {
+        id: "list_item",
+        name: "ListItem",
+        category: "Containment",
+        importPath: "androidx.compose.material3.ListItem",
+        explanation: "Official 1-line, 2-line, and 3-line Material 3 list row handling leading icons/avatars, overlines, supporting text, and trailing controls.",
+        tips: [
+          "Pair ListItem with HorizontalDivider() inside LazyColumn for clean settings or inbox screens."
+        ],
+        params: [
+          ["headlineContent: @Composable () -> Unit", "Primary row title."],
+          ["supportingContent / overlineContent", "Optional subtitle and uppercase category eyebrow."],
+          ["leadingContent / trailingContent", "Start avatar/icon and end Switch, Checkbox, or metadata."]
+        ],
+        code: `@Composable
+fun SettingsListItemDemo() {
+  ListItem(
+    headlineContent = { Text("Dynamic Wallpaper Colors") },
+    overlineContent = { Text("APPEARANCE") },
+    supportingContent = { Text("Use Android 12+ Material You tonal palette") },
+    leadingContent = { Icon(Icons.Rounded.Palette, contentDescription = null) },
+    trailingContent = { Switch(checked = true, onCheckedChange = { }) },
+  )
+}`
+      },
+      {
+        id: "dividers",
+        name: "HorizontalDivider & VerticalDivider",
+        category: "Containment",
+        importPath: "androidx.compose.material3.HorizontalDivider",
+        explanation: "Explicit horizontal and vertical 1.dp separators replacing the deprecated Material 2 Divider.",
+        tips: [
+          "Wrap VerticalDivider inside a Row with an explicit height (or IntrinsicSize.Min) so it knows how tall to draw."
+        ],
+        params: [
+          ["thickness: Dp = DividerDefaults.Thickness", "Stroke width (defaults to 1.dp)."],
+          ["color: Color = DividerDefaults.color", "Defaults to MaterialTheme.colorScheme.outlineVariant."]
+        ],
+        code: `@Composable
+fun MetadataDividersRow() {
+  Row(
+    modifier = Modifier.height(IntrinsicSize.Min),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Text("Kotlin 2.1")
+    VerticalDivider(Modifier.padding(horizontal = 12.dp))
+    Text("Material 3")
+  }
+}`
+      },
+      {
+        id: "horizontal_pager",
+        name: "HorizontalPager",
+        category: "Containment",
+        importPath: "androidx.compose.foundation.pager.HorizontalPager",
+        explanation: "First-party swipeable carousel and page snapping container built directly into compose-foundation.",
+        tips: [
+          "Animate programmatic page jumps via scope.launch { pagerState.animateScrollToPage(nextPage) }."
+        ],
+        params: [
+          ["state: PagerState", "rememberPagerState(pageCount = { totalPages })."],
+          ["pageSpacing: Dp", "Horizontal space between pages."]
+        ],
+        code: `@Composable
+fun FeatureCarouselPager(pages: List<String>) {
+  val pagerState = rememberPagerState(pageCount = { pages.size })
+  HorizontalPager(state = pagerState, pageSpacing = 12.dp) { page ->
+    ElevatedCard(Modifier.fillMaxWidth().height(140.dp)) {
+      Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(pages[page], style = MaterialTheme.typography.titleMedium)
+      }
+    }
+  }
+}`
+      },
+
+      // 4. COMMUNICATION (4)
+      {
+        id: "snackbar",
+        name: "Snackbar & SnackbarHost",
+        category: "Communication",
+        importPath: "androidx.compose.material3.SnackbarHost",
+        explanation: "Queues brief bottom status notifications with an optional single action such as Undo or Retry.",
+        tips: [
+          "Attach SnackbarHost(snackbarHostState) to Scaffold and trigger showSnackbar() inside a coroutine."
+        ],
+        params: [
+          ["message: String", "Status text displayed inside the Snackbar."],
+          ["actionLabel: String?", "Optional action button label (returns SnackbarResult.ActionPerformed)."]
+        ],
+        code: `@Composable
+fun ScreenWithSnackbar() {
+  val snackbarHostState = remember { SnackbarHostState() }
+  val scope = rememberCoroutineScope()
+
+  Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { innerPadding ->
+    Button(
+      modifier = Modifier.padding(innerPadding),
+      onClick = {
+        scope.launch {
+          val result = snackbarHostState.showSnackbar("Copied snippet", actionLabel = "Undo")
+          if (result == SnackbarResult.ActionPerformed) { /* Handle undo */ }
+        }
+      },
+    ) { Text("Show Snackbar") }
+  }
+}`
+      },
+      {
+        id: "progress_indicators",
+        name: "Linear & CircularProgressIndicator",
+        category: "Communication",
+        importPath: "androidx.compose.material3.LinearProgressIndicator",
+        explanation: "Displays determinate (0f..1f lambda) or indeterminate ongoing operation progress.",
+        tips: [
+          "Always use the lambda overload progress = { currentProgress } so progress updates defer reading to the layout/draw phase."
+        ],
+        params: [
+          ["progress: () -> Float", "Determinate completion fraction between 0f and 1f."],
+          ["(no progress arg)", "Renders smooth continuous indeterminate animation."]
+        ],
+        code: `@Composable
+fun DownloadProgressIndicators(progress: Float?) {
+  if (progress != null) {
+    LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+  } else {
+    CircularProgressIndicator()
+  }
+}`
+      },
+      {
+        id: "badge",
+        name: "BadgedBox & Badge",
+        category: "Communication",
+        importPath: "androidx.compose.material3.BadgedBox",
+        explanation: "Overlays a small notification dot or unread counter pill on top of an icon.",
+        tips: [
+          "Use an empty Badge() for an unread presence dot, or Badge { Text(\"5\") } for explicit counts."
+        ],
+        params: [
+          ["badge: @Composable BoxScope.() -> Unit", "Badge overlay slot."],
+          ["content: @Composable BoxScope.() -> Unit", "Target icon composable."]
+        ],
+        code: `@Composable
+fun InboxIconWithBadge(unreadCount: Int) {
+  BadgedBox(
+    badge = {
+      if (unreadCount > 0) {
+        Badge { Text(if (unreadCount > 99) "99+" else "\$unreadCount") }
+      }
+    }
+  ) {
+    Icon(Icons.Rounded.Notifications, contentDescription = "Inbox")
+  }
+}`
+      },
+      {
+        id: "tooltip",
+        name: "TooltipBox & PlainTooltip",
+        category: "Communication",
+        importPath: "androidx.compose.material3.TooltipBox",
+        explanation: "Displays an accessible floating label when the user long-presses or hovers over an icon-only control.",
+        tips: [
+          "Wrap every unlabeled TopAppBar action IconButton in a TooltipBox."
+        ],
+        params: [
+          ["positionProvider", "TooltipDefaults.rememberPlainTooltipPositionProvider()."],
+          ["state: TooltipState", "rememberTooltipState()."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CopyIconWithTooltip(onCopy: () -> Unit) {
+  TooltipBox(
+    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+    tooltip = { PlainTooltip { Text("Copy Kotlin code") } },
+    state = rememberTooltipState(),
+  ) {
+    IconButton(onClick = onCopy) {
+      Icon(Icons.Rounded.ContentCopy, contentDescription = "Copy")
+    }
+  }
+}`
+      },
+
+      // 5. NAVIGATION (5)
+      {
+        id: "top_app_bar",
+        name: "TopAppBar, CenterAligned & LargeTopAppBar",
+        category: "Navigation",
+        importPath: "androidx.compose.material3.TopAppBar",
+        explanation: "Material 3 app bars displaying the current screen title, back/drawer navigation icon, trailing actions, and scroll-linked elevation tint.",
+        tips: [
+          "Connect TopAppBarDefaults.enterAlwaysScrollBehavior() or pinnedScrollBehavior() via Modifier.nestedScroll on Scaffold."
+        ],
+        params: [
+          ["title: @Composable () -> Unit", "Primary heading composable."],
+          ["navigationIcon / actions", "Leading nav button and trailing IconButton row."],
+          ["scrollBehavior", "Links bar collapse & container color shift to list scrolling."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CollapsingLargeTopBar(onBack: () -> Unit) {
+  val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  Scaffold(
+    modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+    topBar = {
+      LargeTopAppBar(
+        title = { Text("Component Details") },
+        navigationIcon = {
+          IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }
+        },
+        scrollBehavior = scrollBehavior,
+      )
+    },
+  ) { padding -> /* Screen content with padding */ }
+}`
+      },
+      {
+        id: "navigation_bar",
+        name: "NavigationBar",
+        category: "Navigation",
+        importPath: "androidx.compose.material3.NavigationBar",
+        explanation: "Bottom navigation bar for 3 to 5 top-level phone destinations with Material 3's signature active pill indicator.",
+        tips: [
+          "Save and restore tab state with popUpTo(findStartDestination().id) { saveState = true }, launchSingleTop = true, restoreState = true."
+        ],
+        params: [
+          ["selected: Boolean", "Highlights the stadium indicator behind the icon."],
+          ["icon / label", "Composable slots for active/inactive Icon and label Text."]
+        ],
+        code: `@Composable
+fun MainBottomBar(selectedIndex: Int, onSelect: (Int) -> Unit) {
+  val tabs = listOf("Components" to Icons.Rounded.Widgets, "Saved" to Icons.Rounded.Bookmarks)
+  NavigationBar {
+    tabs.forEachIndexed { index, (label, icon) ->
+      NavigationBarItem(
+        selected = selectedIndex == index,
+        onClick = { onSelect(index) },
+        icon = { Icon(icon, contentDescription = label) },
+        label = { Text(label) },
+      )
+    }
+  }
+}`
+      },
+      {
+        id: "navigation_drawer",
+        name: "ModalNavigationDrawer",
+        category: "Navigation",
+        importPath: "androidx.compose.material3.ModalNavigationDrawer",
+        explanation: "Slide-out navigation sheet for apps with 5+ top-level destinations, opened via DrawerState.",
+        tips: [
+          "Apply Modifier.padding(NavigationDrawerItemDefaults.ItemPadding) to each NavigationDrawerItem for standard 12.dp pill insets."
+        ],
+        params: [
+          ["drawerState: DrawerState", "rememberDrawerState(initialValue = DrawerValue.Closed)."],
+          ["drawerContent", "ModalDrawerSheet holding NavigationDrawerItem rows."]
+        ],
+        code: `@Composable
+fun AppNavigationDrawer(content: @Composable (openDrawer: () -> Unit) -> Unit) {
+  val drawerState = rememberDrawerState(DrawerValue.Closed)
+  val scope = rememberCoroutineScope()
+
+  ModalNavigationDrawer(
+    drawerState = drawerState,
+    drawerContent = {
+      ModalDrawerSheet {
+        Spacer(Modifier.height(16.dp))
+        NavigationDrawerItem(
+          label = { Text("All Components") },
+          selected = true,
+          onClick = { scope.launch { drawerState.close() } },
+          modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+        )
+      }
+    },
+  ) {
+    content { scope.launch { drawerState.open() } }
+  }
+}`
+      },
+      {
+        id: "tab_row",
+        name: "PrimaryTabRow & ScrollableTabRow",
+        category: "Navigation",
+        importPath: "androidx.compose.material3.PrimaryTabRow",
+        explanation: "Organizes sibling views at the same hierarchy level with an animated Material 3 underline pill indicator.",
+        tips: [
+          "Pair with HorizontalPager so users can either tap tabs or swipe horizontally between pages."
+        ],
+        params: [
+          ["selectedTabIndex: Int", "Zero-based active tab index."],
+          ["tabs: @Composable () -> Unit", "Child Tab(selected, onClick, text, icon) items."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CategoryTabRow() {
+  var tabIndex by remember { mutableIntStateOf(0) }
+  val tabs = listOf("Preview", "Docs", "Snippet")
+  PrimaryTabRow(selectedTabIndex = tabIndex) {
+    tabs.forEachIndexed { index, title ->
+      Tab(
+        selected = tabIndex == index,
+        onClick = { tabIndex = index },
+        text = { Text(title) },
+      )
+    }
+  }
+}`
+      },
+      {
+        id: "search_bar",
+        name: "SearchBar & DockedSearchBar",
+        category: "Navigation",
+        importPath: "androidx.compose.material3.DockedSearchBar",
+        explanation: "Material 3 pill search bar that expands either full-screen (SearchBar) or into an anchored suggestion card (DockedSearchBar).",
+        tips: [
+          "Use SearchBarDefaults.InputField(...) inside the inputField parameter in Compose Material 3 1.3+."
+        ],
+        params: [
+          ["inputField: @Composable () -> Unit", "SearchBarDefaults.InputField handling query & focus."],
+          ["expanded: Boolean", "Whether the live suggestions panel is open."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ComponentDockedSearch(query: String, onQueryChange: (String) -> Unit) {
+  var expanded by rememberSaveable { mutableStateOf(false) }
+  DockedSearchBar(
+    inputField = {
+      SearchBarDefaults.InputField(
+        query = query,
+        onQueryChange = onQueryChange,
+        onSearch = { expanded = false },
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        placeholder = { Text("Search composables...") },
+        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+      )
+    },
+    expanded = expanded,
+    onExpandedChange = { expanded = it },
+  ) {
+    ListItem(headlineContent = { Text("Try searching 'Button' or 'NavHost'") })
+  }
+}`
+      },
+
+      // 6. LAYOUTS (5)
+      {
+        id: "row_column_box",
+        name: "Row, Column & Box",
+        category: "Layouts",
+        importPath: "androidx.compose.foundation.layout.Row",
+        explanation: "Compose's three fundamental layout primitives: horizontal linear (Row), vertical linear (Column), and Z-axis overlay stacking (Box).",
+        tips: [
+          "Use Arrangement.spacedBy(12.dp) instead of inserting Spacer() views between every item."
+        ],
+        params: [
+          ["horizontalArrangement / verticalArrangement", "SpaceBetween, Center, SpaceEvenly, or spacedBy(dp)."],
+          ["verticalAlignment / horizontalAlignment", "Cross-axis child alignment."],
+          ["Modifier.weight(1f)", "Distributes remaining main-axis space proportionally."]
+        ],
+        code: `@Composable
+fun ProfileHeaderRow() {
+  Row(
+    modifier = Modifier.fillMaxWidth().padding(16.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Box(Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer))
+    Column(Modifier.weight(1f)) {
+      Text("Jetpack Compose", style = MaterialTheme.typography.titleMedium)
+      Text("Declarative Android UI", style = MaterialTheme.typography.bodySmall)
+    }
+    FilledTonalButton(onClick = { }) { Text("Follow") }
+  }
+}`
+      },
+      {
+        id: "flow_row",
+        name: "FlowRow & FlowColumn",
+        category: "Layouts",
+        importPath: "androidx.compose.foundation.layout.FlowRow",
+        explanation: "Flexbox-like wrapping container that automatically breaks overflowing items onto the next line.",
+        tips: [
+          "Ideal for dynamic tag clouds, filter chips, and responsive multi-column cards."
+        ],
+        params: [
+          ["horizontalArrangement", "Horizontal gap and alignment within each line."],
+          ["verticalArrangement", "Vertical gap between wrapped lines."],
+          ["maxItemsInEachRow: Int", "Optional cap on items per row."]
+        ],
+        code: `@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TopicTagsFlowRow(tags: List<String>) {
+  FlowRow(
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    tags.forEach { tag ->
+      AssistChip(onClick = { }, label = { Text("#\$tag") })
+    }
+  }
+}`
+      },
+      {
+        id: "lazy_column",
+        name: "LazyColumn",
+        category: "Layouts",
+        importPath: "androidx.compose.foundation.lazy.LazyColumn",
+        explanation: "Virtualized scrolling list that only composes and measures visible items on screen (Compose's replacement for RecyclerView).",
+        tips: [
+          "Always provide key = { item.id } inside items(...) for smooth insertions, deletions, and state preservation.",
+          "Use contentPadding instead of Modifier.padding so items scroll cleanly edge-to-edge."
+        ],
+        params: [
+          ["contentPadding: PaddingValues", "Insets applied around the scrollable content."],
+          ["verticalArrangement", "Arrangement.spacedBy(10.dp) for uniform item gaps."],
+          ["items(list, key = { it.id })", "Stable item identity lambda."]
+        ],
+        code: `@Composable
+fun ComponentLazyList(items: List<CheatSheetItem>, onClick: (String) -> Unit) {
+  LazyColumn(
+    contentPadding = PaddingValues(16.dp),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
+  ) {
+    items(items = items, key = { it.id }) { item ->
+      ComponentListCard(item = item, onClick = { onClick(item.id) })
+    }
+  }
+}`
+      },
+      {
+        id: "lazy_vertical_grid",
+        name: "LazyVerticalGrid",
+        category: "Layouts",
+        importPath: "androidx.compose.foundation.lazy.grid.LazyVerticalGrid",
+        explanation: "Virtualized multi-column grid supporting fixed column counts or responsive adaptive minimum tile widths.",
+        tips: [
+          "Prefer GridCells.Adaptive(minSize = 160.dp) so phones get 2 columns and tablets automatically expand to 4+ columns."
+        ],
+        params: [
+          ["columns: GridCells", "GridCells.Fixed(count) or GridCells.Adaptive(minSize)."],
+          ["horizontalArrangement / verticalArrangement", "Spacing between columns and rows."]
+        ],
+        code: `@Composable
+fun ResponsiveMediaGrid(urls: List<String>) {
+  LazyVerticalGrid(
+    columns = GridCells.Adaptive(minSize = 150.dp),
+    contentPadding = PaddingValues(16.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
+    items(items = urls, key = { it }) { url ->
+      Card(Modifier.height(120.dp)) { Text(url, Modifier.padding(12.dp)) }
+    }
+  }
+}`
+      },
+      {
+        id: "scaffold",
+        name: "Scaffold",
+        category: "Layouts",
+        importPath: "androidx.compose.material3.Scaffold",
+        explanation: "Top-level Material 3 layout structure coordinating TopAppBar, NavigationBar, FloatingActionButton, SnackbarHost, and window insets.",
+        tips: [
+          "Always apply innerPadding passed to Scaffold's content lambda so scrollable lists never get clipped under system/navigation bars."
+        ],
+        params: [
+          ["topBar / bottomBar", "Header and bottom navigation slots."],
+          ["floatingActionButton / snackbarHost", "Overlay slots with automatic dodge coordination."],
+          ["content: (PaddingValues) -> Unit", "Body lambda supplying exact content insets."]
+        ],
+        code: `@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun StandardScreenScaffold() {
+  Scaffold(
+    topBar = { TopAppBar(title = { Text("Dashboard") }) },
+    floatingActionButton = {
+      FloatingActionButton(onClick = { }) { Icon(Icons.Rounded.Add, contentDescription = "Add") }
+    },
+  ) { innerPadding ->
+    Column(Modifier.fillMaxSize().padding(innerPadding)) {
+      Text("Screen body respects system & bar insets")
+    }
+  }
+}`
+      },
+
+      // 7. STATE & MODIFIERS (3)
+      {
+        id: "remember_saveable",
+        name: "remember vs rememberSaveable",
+        category: "State & Modifiers",
+        importPath: "androidx.compose.runtime.saveable.rememberSaveable",
+        explanation: "remember caches state across recompositions; rememberSaveable also persists state across screen rotation and system process recreation.",
+        tips: [
+          "Use rememberSaveable for user-visible UI state (queries, selected tabs, sheet visibility) when not hoisted to a ViewModel."
+        ],
+        params: [
+          ["inputs: Any?", "Keys that reset the cached value whenever any key changes."],
+          ["stateSaver: Saver", "Custom serializer for non-Bundle classes."]
+        ],
+        code: `@Composable
+fun RotationSafeSearchState() {
+  // Survives recomposition AND screen rotation / dark-mode switch:
+  var query by rememberSaveable { mutableStateOf("") }
+  OutlinedTextField(
+    value = query,
+    onValueChange = { query = it },
+    label = { Text("Rotation-safe input") },
+  )
+}`
+      },
+      {
+        id: "launched_effect",
+        name: "LaunchedEffect & collectAsStateWithLifecycle",
+        category: "State & Modifiers",
+        importPath: "androidx.compose.runtime.LaunchedEffect",
+        explanation: "Runs suspend coroutines tied safely to the composition lifecycle, cancelling automatically when the key changes or the composable leaves screen.",
+        tips: [
+          "Collect ViewModel StateFlows with viewModel.uiState.collectAsStateWithLifecycle() to pause upstream work while backgrounded."
+        ],
+        params: [
+          ["key1: Any?", "Restarts the coroutine whenever key1 changes; pass Unit to run once on enter."],
+          ["block: suspend CoroutineScope.() -> Unit", "Coroutine body."]
+        ],
+        code: `@Composable
+fun AutoRefreshEffect(itemId: String, onLoad: suspend (String) -> Unit) {
+  LaunchedEffect(itemId) {
+    // Cancels previous load & restarts automatically whenever itemId changes
+    onLoad(itemId)
+  }
+}`
+      },
+      {
+        id: "modifier_ordering",
+        name: "Modifier Ordering Cheat Sheet",
+        category: "State & Modifiers",
+        importPath: "androidx.compose.ui.Modifier",
+        explanation: "Modifiers wrap sequentially from outer to inner: padding BEFORE background acts as outer margin, whereas padding AFTER background & clickable acts as inner padding with full-surface ripple!",
+        tips: [
+          "Clickable card order: outer padding (margin) → clip(shape) → background(color) → clickable { } → inner padding."
+        ],
+        params: [
+          ["clip -> background -> clickable -> padding", "Full rounded pill with clipped ripple and inner text padding."],
+          ["padding -> background", "Outer margin surrounding a tight background box."]
+        ],
+        code: `@Composable
+fun ProperModifierChainDemo(onClick: () -> Unit) {
+  Box(
+    modifier = Modifier
+      .padding(8.dp) // 1. Outer margin
+      .clip(RoundedCornerShape(16.dp)) // 2. Clip background & touch ripple
+      .background(MaterialTheme.colorScheme.primaryContainer) // 3. Paint surface
+      .clickable(onClick = onClick) // 4. Full-bleed clickable area
+      .padding(horizontal = 20.dp, vertical = 14.dp) // 5. Inner breathing room
+  ) {
+    Text("Full surface ripples cleanly!", color = MaterialTheme.colorScheme.onPrimaryContainer)
+  }
+}`
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Foundations",
+      "Actions",
+      "Inputs",
+      "Containment",
+      "Communication",
+      "Navigation",
+      "Layouts",
+      "State & Modifiers"
+    ];
+
+    let state = {
+      query: "",
+      category: "All",
+      savedOnly: false,
+      bookmarks: JSON.parse(localStorage.getItem("compose_cs_bookmarks") || "[]"),
+      theme: localStorage.getItem("compose_cs_theme") || "dark"
+    };
+
+    document.documentElement.setAttribute("data-theme", state.theme);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function highlightKotlin(code) {
+      const tokenRegex = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*")|(@[A-Za-z_][A-Za-z0-9_]*)|\b(package|import|fun|val|var|by|when|if|else|for|in|return|object|class|data|enum|true|false|null|private|override|suspend)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b(\d+(?:\.\d+)?)\b/g;
+      let result = "";
+      let lastIndex = 0;
+      let match;
+      while ((match = tokenRegex.exec(code)) !== null) {
+        result += escapeHtml(code.slice(lastIndex, match.index));
+        const full = escapeHtml(match[0]);
+        if (match[1]) result += `<span class="tok-cmt">${full}</span>`;
+        else if (match[2]) result += `<span class="tok-str">${full}</span>`;
+        else if (match[3]) result += `<span class="tok-ann">${full}</span>`;
+        else if (match[4]) result += `<span class="tok-kw">${full}</span>`;
+        else if (match[5]) result += `<span class="tok-typ">${full}</span>`;
+        else if (match[6]) result += `<span class="tok-num">${full}</span>`;
+        else result += full;
+        lastIndex = tokenRegex.lastIndex;
+      }
+      result += escapeHtml(code.slice(lastIndex));
+      return result;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2200);
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyCodeById(itemId, btnEl) {
+      const item = CHEAT_SHEET_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(item.code).catch(() => fallbackCopyText(item.code));
+      } else {
+        fallbackCopyText(item.code);
+      }
+
+      btnEl.classList.add("copied");
+      btnEl.textContent = "✓ Copied!";
+      showToast(`Copied ${item.name} Kotlin snippet`);
+      setTimeout(() => {
+        btnEl.classList.remove("copied");
+        btnEl.textContent = "Copy Code";
+      }, 1800);
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx >= 0) state.bookmarks.splice(idx, 1);
+      else state.bookmarks.push(id);
+      localStorage.setItem("compose_cs_bookmarks", JSON.stringify(state.bookmarks));
+      render();
+    }
+
+    function toggleSavedOnly() {
+      state.savedOnly = !state.savedOnly;
+      render();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      localStorage.setItem("compose_cs_theme", state.theme);
+      render();
+    }
+
+    function onSearch(val) {
+      state.query = val;
+      document.getElementById("clear-search").style.display = val ? "block" : "none";
+      renderListOnly();
+    }
+
+    function clearSearch() {
+      state.query = "";
+      const input = document.getElementById("search-input");
+      input.value = "";
+      document.getElementById("clear-search").style.display = "none";
+      renderListOnly();
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      render();
+    }
+
+    function getFilteredItems() {
+      const q = state.query.trim().toLowerCase();
+      return CHEAT_SHEET_ITEMS.filter(item => {
+        if (state.savedOnly && !state.bookmarks.includes(item.id)) return false;
+        if (state.category !== "All" && item.category !== state.category) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.importPath.toLowerCase().includes(q) ||
+          item.explanation.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderChips() {
+      const strip = document.getElementById("category-chips");
+      strip.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button class="chip ${active ? "active" : ""}" onclick="selectCategory('${cat}')">${active ? "✓ " : ""}${cat}</button>`;
+      }).join("");
+    }
+
+    function renderListOnly() {
+      const items = getFilteredItems();
+      document.getElementById("results-count").textContent =
+        `Showing ${items.length} of ${CHEAT_SHEET_ITEMS.length} snippets`;
+
+      const listEl = document.getElementById("cheat-list");
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state">No composables match your current filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const isSaved = state.bookmarks.includes(item.id);
+        return `
+          <article class="item-card">
+            <div class="item-header">
+              <div class="item-title-group">
+                <div class="title-line">
+                  <h2 class="item-title">${escapeHtml(item.name)}</h2>
+                  <span class="badge">${escapeHtml(item.category)}</span>
+                </div>
+                <div class="import-path">${escapeHtml(item.importPath)}</div>
+              </div>
+              <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleBookmark('${item.id}')">
+                ${isSaved ? "★ Saved" : "☆ Save"}
+              </button>
+            </div>
+
+            <p class="explanation">${escapeHtml(item.explanation)}</p>
+
+            <div class="meta-grid">
+              <div class="meta-box">
+                <h4>Usage Tips</h4>
+                <ul>
+                  ${item.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="meta-box">
+                <h4>Key Parameters</h4>
+                <ul>
+                  ${item.params.map(([sig, desc]) => `<li><span class="param-sig">${escapeHtml(sig)}</span> — ${escapeHtml(desc)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+
+            <div class="code-card">
+              <div class="code-toolbar">
+                <span class="code-lang">Kotlin • Jetpack Compose M3</span>
+                <button class="copy-btn" onclick="copyCodeById('${item.id}', this)">Copy Code</button>
+              </div>
+              <pre><code>${highlightKotlin(item.code)}</code></pre>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      document.getElementById("theme-toggle").textContent =
+        state.theme === "dark" ? "☀ Light Mode" : "☾ Dark Mode";
+      const savedBtn = document.getElementById("saved-toggle");
+      savedBtn.textContent = `${state.savedOnly ? "★ Showing Saved" : "★ Saved"} (${state.bookmarks.length})`;
+      savedBtn.style.borderColor = state.savedOnly ? "var(--primary)" : "var(--border)";
+      renderChips();
+      renderListOnly();
+    }
+
+    render();
+  </script>
+</body>
+</html>
